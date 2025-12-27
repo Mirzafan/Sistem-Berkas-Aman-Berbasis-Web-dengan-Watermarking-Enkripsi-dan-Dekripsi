@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Web-Based Secure File System with Watermarking, Encryption, and Decryption</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="card">
+    <h2>Web-Based Secure File System with Watermarking, Encryption, and Decryption</h2>
+
+    <!-- Tab Navigation -->
+    <div class="tabs">
+        <button class="tab-button active" data-tab="watermark">Watermark</button>
+        <button class="tab-button" data-tab="encrypt">Enkripsi</button>
+        <button class="tab-button" data-tab="decrypt">Dekripsi</button>
+    </div>
+
+    <!-- Watermark Tab -->
+    <div id="watermark-tab" class="tab-content active">
+        <form method="POST" enctype="multipart/form-data" id="watermark-form">
+            <input type="hidden" name="action" value="watermark">
+            <label>File Document (JPG, PNG, PDF)</label>
+            <input type="file" name="file" accept=".jpg,.jpeg,.png,.pdf" required>
+
+            <label>Custom Watermark </label>
+            <input type="file" name="watermark">
+
+            <label>Opacity</label>
+            <input type="range" name="opacity" value="60" min="0" max="100">
+
+            <label>Scale</label>
+            <input type="range" name="scale" value="100" min="10" max="200">
+
+            <label>Watermark Position</label>
+            <select name="position">
+                <option value="center">Center</option>
+                <option value="top-left">Top Left</option>
+                <option value="top-right">Top Right</option>
+                <option value="bottom-left">Bottom Left</option>
+                <option value="bottom-right">Bottom Right</option>
+            </select>
+
+            <label>Algoritma Watermarking</label>
+            <select name="method" id="method-select">
+                <option value="dwt_svd_lsb">DWT + SVD + LSB (Recommended)</option>
+                <option value="dct_lsb">DCT + LSB</option>
+                <option value="dwt_svd">DWT + SVD</option>
+                <option value="dct">DCT</option>
+                <option value="lsb">LSB Only</option>
+            </select>
+
+            <label>Strength (Alpha)</label>
+            <input type="range" name="alpha" id="alpha-slider" value="0.1" min="0.01" max="0.5" step="0.01">
+            <div id="alpha-value" style="font-size: 12px; color: #888; margin-top: -8px;">0.10</div>
+
+            <div class="info-box">
+                <p><strong>Algoritma Kriptografi:</strong></p>
+                <p><small>• <strong>DWT</strong>: Discrete Wavelet Transform (Frequency Domain)</small></p>
+                <p><small>• <strong>SVD</strong>: Singular Value Decomposition (Robust Embedding)</small></p>
+                <p><small>• <strong>DCT</strong>: Discrete Cosine Transform (Frequency Domain)</small></p>
+                <p><small>• <strong>LSB</strong>: Least Significant Bit (Spatial Domain, Required)</small></p>
+                <p><small style="color: #2563eb;">Preview akurat menggunakan algoritma kriptografi (JPG/PNG/PDF)</small></p>
+            </div>
+
+            <label>Preview</label>
+            <div class="preview-box">
+                <img id="previewImage" style="display: none;">
+                <iframe id="previewPDF" style="display: none; width: 100%; height: 100%; border: none;"></iframe>
+                <img id="previewWatermark">
+            </div>
+
+            <button type="submit">Apply Watermark & Download</button>
+        </form>
+    </div>
+
+    <!-- Encrypt Tab -->
+    <div id="encrypt-tab" class="tab-content">
+        <form method="POST" enctype="multipart/form-data" id="encrypt-form">
+            <input type="hidden" name="action" value="encrypt">
+            <label>File untuk Enkripsi</label>
+            <input type="file" name="file" id="encrypt-file-input" accept=".jpg,.jpeg,.png,.pdf" required>
+
+            <label>Password</label>
+            <input type="password" name="password" placeholder="Masukkan password" required>
+
+            <label>Salt (Opsional)</label>
+            <input type="text" name="salt" placeholder="watermark-salt" value="watermark-salt">
+
+            <label>Preview</label>
+            <div class="preview-box">
+                <img id="previewEncryptOriginalImage" style="display: none;">
+                <iframe id="previewEncryptOriginalPDF" style="display: none; width: 100%; height: 100%; border: none;"></iframe>
+                <canvas id="previewEncryptEncrypted" style="display: none; width: 100%; height: 100%; object-fit: contain;"></canvas>
+                <div id="previewEncryptPlaceholder" style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; color: #888; font-size: 13px; text-align: center; padding: 10px;">
+                    Pilih file untuk preview
+                </div>
+            </div>
+
+            <div class="info-box">
+                <p><strong>Algoritma:</strong> AES-GCM dengan PBKDF2-HMAC-SHA256</p>
+                <p><small>File yang dienkripsi akan memiliki ekstensi .enc</small></p>
+                <p><small>Format yang didukung: JPG, PNG, PDF</small></p>
+            </div>
+
+            <button type="submit">Enkripsi & Download</button>
+        </form>
+    </div>
+
+    <!-- Decrypt Tab -->
+    <div id="decrypt-tab" class="tab-content">
+        <form method="POST" enctype="multipart/form-data" id="decrypt-form">
+            <input type="hidden" name="action" value="decrypt">
+            <label>File Terenkripsi (.enc)</label>
+            <input type="file" name="file" id="decrypt-file-input" accept=".enc" required>
+
+            <label>Password</label>
+            <input type="password" name="password" placeholder="Masukkan password" required>
+
+            <label>Salt (Opsional)</label>
+            <input type="text" name="salt" placeholder="watermark-salt" value="watermark-salt">
+
+            <label>Preview</label>
+            <div class="preview-box">
+                <canvas id="previewDecryptEncrypted" style="display: none; width: 100%; height: 100%; object-fit: contain;"></canvas>
+                <img id="previewDecryptDecryptedImage" style="display: none;">
+                <iframe id="previewDecryptDecryptedPDF" style="display: none; width: 100%; height: 100%; border: none;"></iframe>
+                <div id="previewDecryptPlaceholder" style="display: flex; align-items: center; justify-content: center; height: 100%; color: #888; font-size: 13px; text-align: center; padding: 10px;">
+                    File terenkripsi tidak dapat dibaca
+                </div>
+            </div>
+
+            <div class="info-box">
+                <p><strong>Algoritma:</strong> AES-GCM dengan PBKDF2-HMAC-SHA256</p>
+                <p><small>Pastikan password dan salt sesuai dengan saat enkripsi</small></p>
+                <p><small>Format yang didukung: JPG, PNG, PDF</small></p>
+            </div>
+
+            <button type="submit">Dekripsi & Download</button>
+        </form>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

@@ -1,0 +1,280 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #1a1a1a;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.card {
+    background: #2d2d2d;
+    padding: 24px 28px;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    width: 420px;
+    max-width: 90vw;
+    color: #ffffff;
+}
+
+.card h2 {
+    margin-top: 0;
+    margin-bottom: 16px;
+    text-align: center;
+    color: #ffffff;
+}
+
+/* Tab Styles */
+.tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #444;
+}
+
+.tab-button {
+    flex: 1;
+    padding: 10px 16px;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: #a0a0a0;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    margin-bottom: -2px;
+}
+
+.tab-button:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.tab-button.active {
+    color: #2563eb;
+    border-bottom-color: #2563eb;
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+label {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 4px;
+    color: #e0e0e0;
+}
+
+input[type="file"],
+input[type="range"],
+input[type="password"],
+input[type="text"],
+select {
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 4px;
+}
+
+input[type="password"],
+input[type="text"] {
+    padding: 8px;
+    border: 1px solid #444;
+    border-radius: 6px;
+    background: #3a3a3a;
+    color: #e0e0e0;
+    font-size: 14px;
+}
+
+input[type="password"]:focus,
+input[type="text"]:focus {
+    outline: none;
+    border-color: #2563eb;
+    background: #404040;
+}
+
+.info-box {
+    background: #1a1a1a;
+    border: 1px solid #444;
+    border-radius: 6px;
+    padding: 12px;
+    margin: 8px 0;
+}
+
+.info-box p {
+    margin: 4px 0;
+    font-size: 13px;
+    color: #b0b0b0;
+}
+
+.info-box p strong {
+    color: #ffffff;
+}
+
+.info-box p small {
+    color: #888;
+    font-size: 12px;
+    display: block;
+    line-height: 1.4;
+}
+
+#alpha-value {
+    text-align: right;
+    margin-top: -8px;
+    margin-bottom: 4px;
+}
+
+.preview-box {
+    position: relative;
+    width: 100%;
+    padding-top: 70%;
+    background: #1a1a1a;
+    border-radius: 8px;
+    border: 1px solid #444;
+    overflow: hidden;
+}
+
+.preview-box img#previewImage,
+.preview-box img#previewEncryptImage,
+.preview-box img#previewDecryptImage {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.preview-box iframe#previewPDF,
+.preview-box iframe#previewEncryptPDF,
+.preview-box iframe#previewDecryptPDF {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.preview-box img#previewWatermark {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+}
+
+.preview-box div[id*="Placeholder"] {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    white-space: pre-line;
+    text-align: center;
+}
+
+.preview-box canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.preview-box canvas[id*="Encrypted"] {
+    filter: blur(2px) brightness(0.3);
+    opacity: 0.7;
+}
+
+
+button[type="submit"] {
+    margin-top: 8px;
+    padding: 10px 14px;
+    background: #2563eb;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+button[type="submit"]:hover {
+    background: #1d4ed8;
+}
+
+input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 6px;
+    background: #e5e7eb;
+    border-radius: 3px;
+    outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    background: #2563eb;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+input[type="range"]::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    background: #2563eb;
+    border-radius: 50%;
+    cursor: pointer;
+    border: none;
+}
+
+input[type="file"] {
+    padding: 8px;
+    border: 1px solid #444;
+    border-radius: 6px;
+    background: #3a3a3a;
+    cursor: pointer;
+    color: #e0e0e0;
+}
+
+select {
+    padding: 8px;
+    border: 1px solid #444;
+    border-radius: 6px;
+    background: #3a3a3a;
+    cursor: pointer;
+    color: #e0e0e0;
+}
+
+/* Error message styling */
+.error-message {
+    background: #7f1d1d;
+    border: 1px solid #991b1b;
+    border-radius: 6px;
+    padding: 12px;
+    color: #fca5a5;
+    font-size: 13px;
+    margin: 8px 0;
+    display: none;
+}
+
+.error-message.show {
+    display: block;
+}
+
